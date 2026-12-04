@@ -1,0 +1,13 @@
+# Node
+**/node_modules
+**/dist
+
+# Go
+backend/server
+
+# Git & IDE
+**/.git
+**/.vscode
+**/.idea
+**/*.md
+.DS_Store

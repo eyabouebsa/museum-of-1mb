@@ -1,0 +1,154 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 11, 18, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-4);
+    overflow-y: auto;
+}
+
+.certificate {
+    background: #FDFBF7;
+    /* Couleur parchemin */
+    color: #1a1a1a;
+    width: 100%;
+    max-width: 800px;
+    padding: var(--sp-4);
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: fade-up 0.6s var(--ease-out) both;
+}
+
+.border {
+    border: 2px solid #b89e5a;
+    padding: var(--sp-8) var(--sp-6);
+    text-align: center;
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(184, 158, 90, 0.1), transparent 70%);
+}
+
+.badgeIcon {
+    font-size: 3rem;
+    color: #b89e5a;
+    line-height: 1;
+}
+
+.title {
+    font-family: "Times New Roman", serif;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: #1a1a1a;
+    margin-block: var(--sp-2);
+    letter-spacing: 0.05em;
+}
+
+.subtitle {
+    font-family: "Arial", sans-serif;
+    font-size: var(--fs-sm);
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--sp-8);
+}
+
+.content {
+    margin-bottom: var(--sp-8);
+}
+
+.awardedTo {
+    font-size: var(--fs-sm);
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.name {
+    font-family: "Times New Roman", serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: #b89e5a;
+    border-bottom: 1px solid #ddd;
+    display: inline-block;
+    padding-bottom: var(--sp-2);
+    margin-block: var(--sp-2) var(--sp-4);
+}
+
+.reason {
+    font-family: "Times New Roman", serif;
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin-inline: auto;
+    color: #333;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: var(--sp-6);
+    border-top: 1px solid #eee;
+    padding-top: var(--sp-4);
+}
+
+.signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--fs-xs);
+    color: #666;
+}
+
+.signLine {
+    display: block;
+    width: 150px;
+    height: 1px;
+    background: #999;
+    margin-bottom: var(--sp-1);
+}
+
+.dateBox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--sp-1);
+    font-size: var(--fs-xs);
+    color: #666;
+}
+
+.dateBox strong {
+    color: #1a1a1a;
+    font-size: var(--fs-sm);
+}
+
+.actions {
+    display: flex;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+}
+
+/* --- RÈGLES D'IMPRESSION --- */
+@media print {
+    .overlay {
+        background: none;
+        padding: 0;
+        display: block;
+        position: static;
+        overflow: visible;
+    }
+
+    .certificate {
+        box-shadow: none;
+        max-width: 100%;
+        animation: none;
+    }
+
+    .actions {
+        display: none !important;
+    }
+}

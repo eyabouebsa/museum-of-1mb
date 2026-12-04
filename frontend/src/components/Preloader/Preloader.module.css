@@ -1,0 +1,303 @@
+/* Preloader "Voyage temporel" — 2006 → 2026 → 2046
+   Éco-conçu : CSS pur, animations transform/opacity uniquement,
+   aucune image, aucune police ni requête réseau. */
+
+.preloader {
+    --c-2006: #65E5FF;
+    --c-2026: #A78BFA;
+    --c-2046: #75E6A5;
+    --dur: 3s;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #080B12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.fadeOut {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* --- DÉCOR --- */
+.grid {
+    position: absolute;
+    inset: -50%;
+    background-image:
+        linear-gradient(rgba(167, 139, 250, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 139, 250, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(500px) rotateX(60deg) translateY(0);
+    transform-origin: center;
+    animation: gridMove var(--dur) linear infinite;
+    mask-image: radial-gradient(circle at center, #000 0%, transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 60%);
+}
+
+.halo {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 70%);
+    animation: haloShift var(--dur) linear forwards;
+}
+
+/* --- CONTENU --- */
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-6, 2rem);
+    width: min(440px, 88vw);
+}
+
+.tag {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.35);
+    animation: fadeUp 0.6s ease-out both;
+}
+
+/* --- COMPTEUR D'ANNÉES --- */
+.yearWindow {
+    height: 1em;
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    line-height: 1;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease-out 0.1s both;
+}
+
+.yearReel {
+    display: flex;
+    flex-direction: column;
+    animation:
+        yearRoll var(--dur) cubic-bezier(0.7, 0, 0.3, 1) forwards,
+        yearColor var(--dur) linear forwards;
+}
+
+.year {
+    display: block;
+    height: 1em;
+    line-height: 1;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- TIMELINE --- */
+.timeline {
+    position: relative;
+    width: 100%;
+    height: 70px;
+    animation: fadeUp 0.6s ease-out 0.2s both;
+}
+
+.track {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--c-2006), var(--c-2026), var(--c-2046));
+    transform-origin: left;
+    animation: progress var(--dur) linear forwards;
+}
+
+.node {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono, monospace);
+    opacity: 0.35;
+    animation: nodeOn 0.5s ease-out forwards;
+}
+
+.n1 {
+    left: 0;
+    transform: translateX(0);
+    --c: var(--c-2006);
+    animation-delay: 0s;
+}
+
+.n2 {
+    left: 50%;
+    transform: translateX(-50%);
+    --c: var(--c-2026);
+    animation-delay: calc(var(--dur) * 0.5);
+}
+
+.n3 {
+    right: 0;
+    transform: translateX(0);
+    --c: var(--c-2046);
+    animation-delay: var(--dur);
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+    background: #080B12;
+    box-sizing: border-box;
+}
+
+.nodeLabel {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--c);
+}
+
+.nodeSub {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- TEXTES --- */
+.textContainer {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2, 0.5rem);
+    animation: fadeUp 0.8s ease-out 0.4s both;
+}
+
+.title {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--fs-base, 1rem);
+    font-weight: var(--fw-bold, 700);
+    letter-spacing: var(--tracking-wider, 0.2em);
+    color: var(--color-text, #fff);
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--fs-xs, 0.75rem);
+    color: var(--color-text-muted, rgba(255, 255, 255, 0.5));
+    letter-spacing: 1px;
+}
+
+/* --- KEYFRAMES --- */
+@keyframes yearRoll {
+
+    0%,
+    12% {
+        transform: translateY(0);
+    }
+
+    38%,
+    58% {
+        transform: translateY(-33.3333%);
+    }
+
+    85%,
+    100% {
+        transform: translateY(-66.6667%);
+    }
+}
+
+@keyframes yearColor {
+    0% {
+        color: var(--c-2006);
+        text-shadow: 0 0 24px rgba(101, 229, 255, 0.5);
+    }
+
+    50% {
+        color: var(--c-2026);
+        text-shadow: 0 0 24px rgba(167, 139, 250, 0.5);
+    }
+
+    100% {
+        color: var(--c-2046);
+        text-shadow: 0 0 24px rgba(117, 230, 165, 0.5);
+    }
+}
+
+@keyframes progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes nodeOn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes gridMove {
+    from {
+        transform: perspective(500px) rotateX(60deg) translateY(0);
+    }
+
+    to {
+        transform: perspective(500px) rotateX(60deg) translateY(48px);
+    }
+}
+
+@keyframes haloShift {
+    0% {
+        background: radial-gradient(circle, rgba(101, 229, 255, 0.22), transparent 70%);
+    }
+
+    50% {
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 70%);
+    }
+
+    100% {
+        background: radial-gradient(circle, rgba(117, 230, 165, 0.22), transparent 70%);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibilité / sobriété : pas d'animation continue si demandé */
+@media (prefers-reduced-motion: reduce) {
+    .grid {
+        animation: none;
+    }
+
+    .yearReel {
+        animation: yearColor var(--dur) linear forwards;
+    }
+}

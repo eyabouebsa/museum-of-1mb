@@ -1,0 +1,26 @@
+/* Footer : même police et même fond que le reste du site, rien d'étranger */
+.footer {
+    margin-top: auto;
+    padding-block: var(--sp-10, 5rem);
+    background: transparent;
+    border-top: 1px solid var(--color-border-faint, rgba(255, 255, 255, 0.08));
+}
+
+.slogan {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-text, #e8eef7);
+}
+
+.slogan span {
+    display: block;
+}
+
+/* seconde ligne plus discrète, comme un écho */
+.slogan span+span {
+    color: var(--color-text-muted, #9aa7bd);
+}

@@ -1,0 +1,305 @@
+.cardWrapper {
+    perspective: 1000px;
+    width: 100%;
+}
+
+.card {
+    position: relative;
+    background: rgba(16, 24, 39, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    will-change: transform;
+}
+
+.cardWrapper:hover .card {
+    border-color: var(--room-accent, var(--color-primary));
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 30px -10px var(--room-accent, var(--color-primary));
+}
+
+.glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-4);
+    transform: translateZ(30px);
+    /* Effet de profondeur */
+}
+
+.name {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+}
+
+.size {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--room-accent, var(--color-primary));
+    background: rgba(0, 0, 0, 0.4);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.desc {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: var(--sp-5);
+    transform: translateZ(20px);
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--sp-4);
+    transform: translateZ(10px);
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+}
+
+.label {
+    color: var(--color-text-faint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value {
+    color: var(--color-text);
+    text-align: right;
+    max-width: 60%;
+}
+
+.solution {
+    color: var(--color-success);
+}
+
+/* =========================================
+   ADAPTATION DES CARTES SELON L'ÉPOQUE
+   ========================================= */
+
+/* 2006 : Style Vieux Web (Blocs blancs) */
+:global(.room--retro) .card {
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 0;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    color: #000;
+    padding: var(--sp-4);
+}
+
+:global(.room--retro) .name {
+    color: #000;
+    font-family: "Arial", sans-serif;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+:global(.room--retro) .desc {
+    color: #333;
+    font-family: "Times New Roman", serif;
+    font-size: 0.95rem;
+}
+
+:global(.room--retro) .size {
+    background: #f0f0f0;
+    color: #000;
+    font-family: monospace;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    padding: 2px 6px;
+}
+
+:global(.room--retro) .label {
+    color: #666;
+    font-family: "Arial", sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+:global(.room--retro) .value {
+    color: #000;
+}
+
+:global(.room--retro) .solution {
+    color: #008000;
+    /* Vert de l'époque */
+    font-weight: bold;
+}
+
+/* 2016 : Style Flat Card */
+:global(.room--modern) .card {
+    background: #fff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    color: #101827;
+}
+
+:global(.room--modern) .name {
+    color: #101827;
+    font-weight: 600;
+}
+
+:global(.room--modern) .desc {
+    color: #555;
+}
+
+:global(.room--modern) .size {
+    background: #f0f4f8;
+    color: #0088cc;
+    border: none;
+}
+
+:global(.room--modern) .label {
+    color: #888;
+}
+
+:global(.room--modern) .value {
+    color: #333;
+}
+
+/* 2026 : Néo-brutalisme / Néon (déjà géré par le défaut, mais on force le glow) */
+:global(.room--neon) .card {
+    background: rgba(16, 24, 39, 0.8);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.1);
+}
+
+/* 2036 : Dystopie (Légèrement décalé, étrange) */
+:global(.room--dystopia) .card {
+    border: 1px solid #FF6B8A;
+    box-shadow: 4px 4px 0px #FF6B8A;
+    /* Ombre dure */
+    background: #0a0a0a;
+}
+
+:global(.room--dystopia) .name {
+    color: #FF6B8A;
+}
+
+:global(.room--dystopia) .size {
+    background: #FF6B8A;
+    color: #000;
+    border: none;
+}
+
+/* 2046 : Zen, blanc, propre */
+:global(.room--eco) .card {
+    background: rgba(5, 18, 10, 0.6);
+    border: 1px solid rgba(117, 230, 165, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+}
+
+/* 2006 : Style moniteur (La carte est l'écran) */
+:global(.room--retro) .card {
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #808080 #808080 #fff;
+    border-radius: 0;
+    box-shadow: none;
+    color: #000;
+}
+
+:global(.room--retro) .name {
+    color: #000080;
+    font-family: "Times New Roman", serif;
+}
+
+:global(.room--retro) .desc {
+    color: #000;
+    font-family: "Times New Roman", serif;
+}
+
+:global(.room--retro) .size {
+    background: #000080;
+    color: #fff;
+    font-family: "Courier New", monospace;
+    border-radius: 0;
+}
+
+/* 2016 : Style Tablette (Blanc, doux, arrondi) */
+:global(.room--modern) .card {
+    background: #ffffff;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    color: #1e293b;
+}
+
+:global(.room--modern) .name {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+:global(.room--modern) .desc {
+    color: #475569;
+}
+
+:global(.room--modern) .size {
+    background: #eff6ff;
+    color: #3b82f6;
+    border: none;
+}
+
+/* 2026 : Style HUD (Verre et néon) */
+:global(.room--neon) .card {
+    background: rgba(4, 8, 20, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+    backdrop-filter: blur(16px);
+}
+
+:global(.room--neon) .name {
+    color: #00e5ff;
+}
+
+:global(.room--neon) .size {
+    background: rgba(0, 229, 255, 0.1);
+    color: #00e5ff;
+}
+
+/* 2046 : Style Éco (Zen, transparence naturelle) */
+:global(.room--eco) .card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+:global(.room--eco) .name {
+    color: #064e3b;
+}
+
+:global(.room--eco) .desc {
+    color: #047857;
+}
+
+:global(.room--eco) .size {
+    background: #d1fae5;
+    color: #065f46;
+}

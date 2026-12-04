@@ -1,0 +1,339 @@
+/* Pile holographique 2006 → 2026 → 2046
+   CSS pur : seulement transform / opacity animés, aucun filtre. */
+
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 1;
+    perspective: 1100px;
+    --k: 1;
+}
+
+.glow {
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+.floater {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: floatY 6s ease-in-out infinite;
+}
+
+.stack {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transform: scale(var(--k)) rotateX(60deg) rotateZ(-35deg);
+}
+
+/* --- SOL --- */
+.ground {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    margin: -190px 0 0 -190px;
+    border-radius: 50%;
+    border: 1px dashed rgba(101, 229, 255, 0.25);
+    transform: translateZ(-140px);
+    animation: groundSpin 30s linear infinite;
+}
+
+.ground2 {
+    width: 270px;
+    height: 270px;
+    margin: -135px 0 0 -135px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    animation-direction: reverse;
+    animation-duration: 20s;
+}
+
+/* --- FAISCEAU --- */
+.beam {
+    position: absolute;
+    width: 3px;
+    height: 280px;
+    margin: -140px 0 0 -1.5px;
+    background: linear-gradient(to top, #65E5FF, #A78BFA, #75E6A5);
+    opacity: 0.7;
+    transform: rotateX(-90deg);
+    overflow: hidden;
+}
+
+.beam::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px;
+    background: linear-gradient(to top, transparent, #fff);
+    animation: beamRise 2.5s linear infinite;
+}
+
+/* --- FENÊTRES D'ÉPOQUE --- */
+.layer {
+    --z: 0px;
+    position: absolute;
+    width: 240px;
+    height: 150px;
+    margin: -75px 0 0 -120px;
+    border: 1.5px solid var(--c);
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow: 0 0 24px var(--glow), inset 0 0 20px var(--glow);
+    overflow: hidden;
+    transform: translateZ(var(--z));
+    animation: bob 5s ease-in-out infinite;
+}
+
+/* ligne de scan */
+.layer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--c), transparent);
+    opacity: 0.7;
+    animation: scan 3.5s linear infinite;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 26px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--c);
+    font-family: var(--font-mono, monospace);
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c);
+    opacity: 0.6;
+}
+
+.year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--c);
+}
+
+.body {
+    display: flex;
+    gap: 12px;
+    padding: 14px 12px;
+}
+
+.block {
+    flex: 0 0 64px;
+    height: 80px;
+    border: 1px solid var(--c);
+    background: var(--glow);
+}
+
+.lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.lines i {
+    display: block;
+    height: 8px;
+    background: var(--c);
+    opacity: 0.55;
+}
+
+.lines i:nth-child(2) {
+    width: 75%;
+}
+
+.lines i:nth-child(3) {
+    width: 50%;
+}
+
+/* 2006 — bas, cyan, blocs carrés "web 1.0" */
+.e2006 {
+    --z: -90px;
+    --c: #65E5FF;
+    --bg: rgba(101, 229, 255, 0.06);
+    --glow: rgba(101, 229, 255, 0.18);
+    border-radius: 2px;
+    animation-delay: 0s;
+}
+
+.e2006 .block,
+.e2006 .lines i {
+    border-radius: 0;
+}
+
+/* 2026 — milieu, violet, cartes arrondies */
+.e2026 {
+    --z: 0px;
+    --c: #A78BFA;
+    --bg: rgba(167, 139, 250, 0.07);
+    --glow: rgba(167, 139, 250, 0.2);
+    animation-delay: -1.6s;
+}
+
+.e2026 .block {
+    border-radius: 12px;
+}
+
+.e2026 .lines i {
+    border-radius: 99px;
+}
+
+/* 2046 — haut, vert, lignes fines holographiques */
+.e2046 {
+    --z: 90px;
+    --c: #75E6A5;
+    --bg: rgba(117, 230, 165, 0.05);
+    --glow: rgba(117, 230, 165, 0.18);
+    border-radius: 20px;
+    border-style: dashed;
+    animation-delay: -3.2s;
+}
+
+.e2046 .block {
+    border-radius: 50%;
+    background: transparent;
+    border-style: dotted;
+}
+
+.e2046 .lines i {
+    height: 2px;
+    border-radius: 99px;
+}
+
+/* --- ÉPOQUE ACTIVE / INACTIVE --- */
+.layer {
+    transition: opacity 0.5s ease, box-shadow 0.5s ease;
+}
+
+.layer[data-active='false'] {
+    opacity: 0.35;
+    box-shadow: none;
+}
+
+.layer[data-active='true'] {
+    box-shadow: 0 0 36px var(--glow), inset 0 0 24px var(--glow);
+}
+
+/* --- KEYFRAMES --- */
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: translateZ(var(--z));
+    }
+
+    50% {
+        transform: translateZ(calc(var(--z) + 14px));
+    }
+}
+
+@keyframes scan {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(148px);
+    }
+}
+
+@keyframes beamRise {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-230px);
+        opacity: 0;
+    }
+}
+
+@keyframes groundSpin {
+    from {
+        transform: translateZ(-140px) rotateZ(0deg);
+    }
+
+    to {
+        transform: translateZ(-140px) rotateZ(360deg);
+    }
+}
+
+@keyframes floatY {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@media (max-width: 899px) {
+    .scene {
+        --k: 0.85;
+    }
+}
+
+@media (max-width: 480px) {
+    .scene {
+        --k: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floater,
+    .layer,
+    .layer::after,
+    .beam::after,
+    .ground,
+    .glow {
+        animation: none;
+        transition: none;
+    }
+}

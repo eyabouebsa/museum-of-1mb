@@ -1,0 +1,172 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--sp-8);
+    overflow: hidden;
+    background: radial-gradient(circle at center, #101827 0%, #080B12 100%);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--sp-10);
+    position: relative;
+    z-index: 10;
+    animation: fade-up 0.8s var(--ease-out) both;
+}
+
+.header h2 {
+    font-size: var(--fs-2xl);
+    margin-block: var(--sp-2);
+}
+
+/* La scène qui accueille la perspective 3D */
+.scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* On incline toute la scène pour donner l'effet d'ascenseur spatial */
+    transform: perspective(1200px) rotateX(15deg);
+    transform-style: preserve-3d;
+    gap: var(--sp-4);
+    padding-bottom: var(--sp-10);
+}
+
+/* Chaque étage de l'ascenseur */
+.level {
+    position: relative;
+    width: 320px;
+    height: 120px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    animation: fade-up 0.8s var(--ease-out) both;
+    animation-delay: var(--delay);
+    transition: transform 0.4s var(--ease-out);
+}
+
+.level:hover {
+    transform: translateZ(40px) scale(1.05);
+}
+
+/* La plateforme 3D */
+.platform {
+    width: 100%;
+    height: 100%;
+    background: rgba(16, 24, 39, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 20px 30px -10px rgba(0, 0, 0, 0.8),
+        0 0 20px -5px var(--accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: var(--sp-4);
+    backdrop-filter: blur(12px);
+    transition: all 0.4s var(--ease-out);
+}
+
+.level:hover .platform {
+    border-color: var(--accent);
+    box-shadow:
+        0 30px 40px -10px rgba(0, 0, 0, 0.9),
+        0 0 40px 0px var(--accent);
+}
+
+/* Effet de lueur au sol sous la plateforme */
+.platform::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 10%;
+    width: 80%;
+    height: 20px;
+    background: var(--accent);
+    filter: blur(20px);
+    opacity: 0.3;
+    border-radius: 50%;
+    transition: opacity 0.3s ease;
+}
+
+.level:hover .platform::after {
+    opacity: 0.8;
+}
+
+/* Éléments de contenu */
+.yearLabel {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: var(--fw-bold);
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent);
+    margin-right: var(--sp-4);
+    opacity: 0.8;
+    min-width: 110px;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: var(--sp-4);
+}
+
+.title {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    margin-bottom: var(--sp-2);
+}
+
+.enterBtn {
+    font-size: var(--fs-xs);
+    color: var(--accent);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.level:hover .enterBtn {
+    opacity: 1;
+}
+
+/* Ligne verticale qui relie les étages */
+.connection {
+    position: absolute;
+    bottom: -2rem;
+    /* Ajusté selon le gap */
+    left: 50%;
+    width: 2px;
+    height: 2rem;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    transform: translateX(-50%);
+    opacity: 0.4;
+}
+
+@media (min-width: 900px) {
+    .scene {
+        /* Sur desktop, on accentue l'effet 3D et l'écartement */
+        gap: var(--sp-8);
+        transform: perspective(1500px) rotateX(25deg) scale(1.1);
+    }
+
+    .level {
+        width: 500px;
+        height: 140px;
+    }
+
+    .yearLabel {
+        font-size: 3.5rem;
+        min-width: 150px;
+    }
+
+    .title {
+        font-size: var(--fs-lg);
+    }
+}
