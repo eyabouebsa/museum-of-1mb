@@ -74,13 +74,3 @@ Stockage local : stockage local du navigateur pour conserver la progression du d
 Conteneurisation : Docker, avec une construction multi étapes et une image finale basée sur scratch.
 
 Le projet privilégie les technologies légères et les ressources locales. Aucune technologie n'est déclarée comme utilisée si elle n'est pas présente dans le code.
-
-## Installation et lancement en local
-
-### Étape 1 : Récupérer le dépôt
-
-Ouvre un terminal et clone le dépôt.
-
-```bash
-git clone URL_DE_TON_DEPOT
-cd NOM_DU_DEPOT
