@@ -69,8 +69,14 @@ Frontend : React 18 avec Vite. Aucun framework UI externe n'est utilisé. Les an
 
 Backend : Go, avec utilisation de la bibliothèque standard et de la fonctionnalité embed pour intégrer le frontend compilé directement dans le binaire.
 
+Conteneurisation : Docker, avec une construction multi étapes et une image finale basée sur scratch.
 Stockage local : stockage local du navigateur pour conserver la progression du défi.
 
-Conteneurisation : Docker, avec une construction multi étapes et une image finale basée sur scratch.
-
 Le projet privilégie les technologies légères et les ressources locales. Aucune technologie n'est déclarée comme utilisée si elle n'est pas présente dans le code.
+
+## Équipe
+Membres : GIRLS_POWER_ESSTHS
+Dépôt : https://github.com/eyabouebsa/museum-of-1mb
+Image Docker : https://hub.docker.com/r/eyabouebsa/museum-1mb
+Événement : Nuit de l'Info, Hub de Montpellier
+
